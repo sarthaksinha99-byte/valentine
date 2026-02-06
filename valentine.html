@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Pacifico', cursive;
+    }
+
+    .heart {
+      position: absolute;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 35px 45px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+
+    .gif {
+      width: 180px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: #ff4d6d;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.3rem;
+      padding: 14px 38px;
+      border: none;
+      border-radius: 35px;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s ease;
+      font-family: 'Pacifico', cursive;
+    }
+
+    #yes {
+      background: #2ecc71;
+    }
+
+    #no {
+      background: #e74c3c;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img class="gif" src="bear.gif" alt="Cute bear gif" />
+
+    <h1>Roshni, will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    let yesScale = 1;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      yesScale += 0.12;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "yes.html";
+    });
+
+    function createHeart() {
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.innerHTML = ["💖","💕","💘"][Math.floor(Math.random()*3)];
+      el.style.left = Math.random()*100 + "vw";
+      el.style.fontSize = Math.random()*20 + 15 + "px";
+      el.style.animationDuration = Math.random()*3 + 4 + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>

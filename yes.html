@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>She Said Yes 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 60px 70px;
+      border-radius: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      z-index: 10;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    img {
+      max-width: 360px;
+      margin: 25px 0;
+      border-radius: 20px;
+    }
+
+    /* Firework particle */
+    .firework {
+      position: absolute;
+      pointer-events: none;
+      font-size: 28px;
+      animation: explode 1.2s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(0.2);
+        opacity: 1;
+      }
+      60% {
+        transform: scale(1.4);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>She said YES! 💕</h1>
+    <img src="yas.gif" alt="Celebration gif">
+  </div>
+
+  <script>
+    const fireworks = ["🎆","🎇","✨","💥"];
+
+    function launchFirework() {
+      for (let i = 0; i < 6; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.innerHTML = fireworks[Math.floor(Math.random() * fireworks.length)];
+        fw.style.left = Math.random() * 100 + "vw";
+        fw.style.top = Math.random() * 100 + "vh";
+        fw.style.animationDelay = Math.random() * 0.2 + "s";
+        document.body.appendChild(fw);
+
+        setTimeout(() => fw.remove(), 1200);
+      }
+    }
+
+    // Instant fireworks
+    launchFirework();
+
+    // Continuous fireworks
+    setInterval(launchFirework, 600);
+  </script>
+
+</body>
+</html>
